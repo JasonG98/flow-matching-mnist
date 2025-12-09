@@ -1,5 +1,7 @@
 # MNIST Conditional Flow Matching Generator
 
+![Sampling trajectories](samples/trajectories.gif)
+
 ## Overview
 
 This project implements a class-conditional Flow Matching model for MNIST digit generation.
@@ -19,11 +21,9 @@ This project implements a class-conditional Flow Matching model for MNIST digit 
 Use `uv` for dependency management, or standard `pip`.
 
 ```bash
-# Install with pip (editable)
-pip install -e .
-
-# Or sync with uv
 uv sync
+# or
+pip install -e .
 ```
 
 ## Quick Start
@@ -38,8 +38,7 @@ python -m flow_matching_mnist.train
 python -m flow_matching_mnist.train --config configs/default.yaml
 
 # Override key arguments via CLI
-python -m flow_matching_mnist.train \
-  --epochs 20 --batch_size 256 --lr 1e-3 --save_interval 5
+python -m flow_matching_mnist.train --epochs 20 --batch_size 256 --lr 1e-3 --save_interval 5
 ```
 
 - The training script auto-selects device (`mps/cuda/cpu`) and writes outputs to `project_dir` (e.g., `outputs/runs_XXX`).
@@ -78,8 +77,6 @@ Selected parameters:
 Example outputs (for illustration):
 
 ![Generated grid](samples/generated_grid.png)
-
-![Sampling trajectories](samples/trajectories.gif)
 
 ## Method
 

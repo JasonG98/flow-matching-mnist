@@ -1,6 +1,7 @@
 # MNIST 条件流匹配生成器
-
 English README is available at [README.en.md](README.en.md).
+
+![采样轨迹可视化](samples/trajectories.gif)
 
 本项目实现了一个用于生成 MNIST 数字的类条件 Flow Matching 模型。
 
@@ -19,11 +20,9 @@ English README is available at [README.en.md](README.en.md).
 建议使用 `uv` 管理依赖，也支持标准 `pip`。
 
 ```bash
-# 使用 pip 安装依赖（开发模式）
-pip install -e .
-
-# 使用 uv 安装依赖
 uv sync
+# or
+pip install -e .
 ```
 
 ## 快速开始
@@ -38,8 +37,7 @@ python -m flow_matching_mnist.train
 python -m flow_matching_mnist.train --config configs/default.yaml
 
 # 通过命令行覆盖关键参数
-python -m flow_matching_mnist.train \
-  --epochs 20 --batch_size 256 --lr 1e-3 --save_interval 5
+python -m flow_matching_mnist.train --epochs 20 --batch_size 256 --lr 1e-3 --save_interval 5
 ```
 
 - 训练过程会自动选择设备（`mps/cuda/cpu`），并将输出保存到 `project_dir`（形如 `outputs/runs_XXX`）。
@@ -78,8 +76,6 @@ python -m flow_matching_mnist.generate --ckpt_path outputs/runs_001/ckpts/final.
 示例输出（非训练结果，仅演示格式）：
 
 ![生成图像网格](samples/generated_grid.png)
-
-![采样轨迹可视化](samples/trajectories.gif)
 
 ## 方法简介
 
