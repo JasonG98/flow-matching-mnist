@@ -1,0 +1,41 @@
+# ============ 模型配置 ============
+model_type: flow_unet    # 模型类型（flow_mlp/flow_unet）
+time_dim: 64             # 时间嵌入维度
+num_classes: 10          # 类别数（MNIST: 0-9）
+
+## FlowMLP 配置
+hidden_dim: 128          # 隐藏层维度
+
+## FlowUNet 配置
+in_channels: 1                  # 输入通道数
+out_channels: 1                 # 输出通道数
+channels: 8                     # 基础通道数
+channel_multipliers: [1, 2, 4]  # 通道倍增器
+num_res_blocks: 2               # 残差块数量
+
+# ============ Flow Matching ============
+num_steps: 100          # 采样步数
+sigma_min: 0.001         # 最小噪声水平
+solver_type: euler       # 求解器类型（euler/heun）
+
+# ============ 训练配置 ============
+batch_size: 512          # 批次大小
+epochs: 10              # 训练轮数
+lr: 0.001                # 学习率
+weight_decay: 1.0e-05    # 权重衰减
+save_interval: 10        # 模型保存间隔（轮）
+
+# ============ 数据配置 ============
+data_root: datasets      # 数据集根目录
+img_size: 28             # 图像尺寸（MNIST: 28x28）
+num_workers: 0           # 数据加载线程数
+
+# ============ 推理/生成配置 ============
+ckpt_path: null          # 模型检查点路径（推理时必需）
+n_per_class: 10          # 每个类别生成样本数
+return_traj: true        # 是否返回生成轨迹
+
+# ============ 系统配置 ============
+project_dir: null        # 项目目录（null则自动生成）
+device: auto             # 运行设备（auto/cuda/mps/cpu）
+seed: 42                 # 随机种子
